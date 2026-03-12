@@ -1,0 +1,6 @@
+Branch name: 
+* feature/...
+* hot fix/...
+
+Commit Guide:
+feat(your feature): what you do 
