@@ -1,0 +1,31 @@
+# Database Schema Design
+## 1. users Table
+Handles authentication and tracks the reputation of the user.
+Column	Data Type	Description
+id	Integer (Primary Key)	Unique user ID.
+username	String	Display name on reports.
+password_hash	String	Securely stored password.
+trust_score	Integer	Starts at 0. Increases when reports are verified.
+## 2. categories Table
+A static table so you can easily add new report types later (like "Public Transport Delay") without changing the core code.
+Column	Data Type	Description
+id	Integer (Primary Key)	Unique category ID.
+name	String	"Weather", "Noisiness", "Hazards", etc.
+marker_color	String	Hex code to tell the globe what color pin to draw.
+## 3. reports Table
+The core table. This holds the actual situations being mapped.
+Column	Data Type	Description
+id	Integer (Primary Key)	Unique report ID.
+user_id	Integer (Foreign Key)	Links to the users table.
+category_id	Integer (Foreign Key)	Links to the categories table.
+description	Text	The user's typed report of the situation.
+latitude	Float	Critical: Required for the 3D globe plotting.
+longitude	Float	Critical: Required for the 3D globe plotting.
+created_at	DateTime	Timestamp to automatically expire old pins.
+## 4. verifications Table
+This acts as your "Like" button system, but it prevents users from verifying the same post 100 times to boost their friend's trust score.
+Column	Data Type	Description
+id	Integer (Primary Key)	Unique verification ID.
+report_id	Integer (Foreign Key)	The specific situation being confirmed.
+user_id	Integer (Foreign Key)	The user doing the confirming.
+created_at	DateTime	When it was confirmed.
